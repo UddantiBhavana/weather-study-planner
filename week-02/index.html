@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather &amp; Study Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Weather &amp; Study Planner</h1>
+  <section aria-labelledby="w">
+    <h2 id="w">Weather</h2>
+    <label for="city">City</label>
+    <select id="city">
+      <option value="hyderabad.json">Hyderabad</option>
+      <option value="london.json">London</option>
+      <optgroup label="Error tests">
+        <option value="malformed.json">Malformed JSON file</option>
+        <option value="missing.json">Missing file</option>
+      </optgroup>
+    </select>
+    <div id="weather" role="status" aria-live="polite"></div>
+    <button id="retry" hidden>Retry</button>
+  </section>
+  <section aria-labelledby="t">
+    <h2 id="t">Study tasks</h2>
+    <form id="form">
+      <label for="text">New task</label>
+      <input id="text" autocomplete="off">
+      <button>Add task</button>
+    </form>
+    <p id="msg" role="alert"></p>
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="open" aria-pressed="false">Open</button>
+      <button data-f="completed" aria-pressed="false">Completed</button>
+    </div>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

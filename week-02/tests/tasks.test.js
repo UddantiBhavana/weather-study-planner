@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { createTask, filterTasks, toggleTask, removeTask, parseStored } from "../tasks.js";
+const a = { id: "1", name: "Read", done: false }, b = { id: "2", name: "Read", done: true };
+const orig = [a, b], snap = JSON.stringify(orig);
+const t = [];
+const run = (n, f) => { f(); t.push(`PASS  ${n}`); };
+run("filter all returns copy", () => { const r = filterTasks(orig, "all"); assert.deepEqual(r, orig); assert.notEqual(r, orig); });
+run("filter open", () => assert.deepEqual(filterTasks(orig, "open"), [a]));
+run("filter completed", () => assert.deepEqual(filterTasks(orig, "completed"), [b]));
+run("original not mutated", () => assert.equal(JSON.stringify(orig), snap));
+run("blank task rejected", () => { assert.equal(createTask(""), null); assert.equal(createTask("   "), null); });
+run("repeated name gets different IDs", () => { const x = createTask("Math"), y = createTask("Math"); assert.equal(x.name, y.name); assert.notEqual(x.id, y.id); });
+run("delete removes only that ID", () => assert.deepEqual(removeTask(orig, "1"), [b]));
+run("toggle flips one task, no mutation", () => { assert.equal(toggleTask(orig, "1")[0].done, true); assert.equal(a.done, false); });
+run("malformed stored JSON -> []", () => assert.deepEqual(parseStored("{bad"), []));
+run("non-array stored JSON -> []", () => assert.deepEqual(parseStored('{"a":1}'), []));
+run("invalid items dropped", () => assert.deepEqual(parseStored('[{"id":"1","name":"ok","done":false},{"x":1}]').length, 1));
+console.log(t.join("\n"));
