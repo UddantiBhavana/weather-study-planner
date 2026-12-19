@@ -1,6 +1,6 @@
 # Week 02: Weather & Study Planner
 
-A small browser app with a simulated weather panel and a study task list. No build step, no dependencies, no API keys.
+A small browser app with a simulated weather panel and a study task list. No build step, no npm packages, no API keys.
 
 ## How to run
 Requires Python 3 (for the local server) and, for the unit tests, Node 18+.
@@ -63,6 +63,19 @@ App working:
 
 Malformed JSON error:
 ![Malformed JSON](screenshots/4-malformed-json.png)
+
+## Dependencies
+- Python 3 (only for the local server: `python -m http.server 8000`)
+- Node.js 18+ (only for the unit tests)
+- A modern browser (tested in Microsoft Edge)
+- No npm packages, no API keys
+
+## Limitations
+- Weather is simulated from fixture files; it does not reflect real conditions.
+- Only two cities are supported.
+- Tasks are stored per browser in localStorage, so they are not shared between devices or browsers.
+- Browser behaviour was tested manually; only the task functions have automated tests.
+- The optional real weather API challenge was not attempted.
 
 ## Key observations
 1. `fetch()` does not work from `file://`, so a local server is needed to load the fixtures.
